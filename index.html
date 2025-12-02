@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titcord</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #0f0f0f, #1c1c1c);
+      color: #f1f1f1;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      padding: 18px 40px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-bottom: 1px solid #222;
+      z-index: 10;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #2a2a2a;
+      transition: 0.25s;
+      border: 1px solid #444;
+      cursor: pointer;
+    }
+
+    header a:hover {
+      background: #3b3b3b;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      font-size: 56px;
+      color: #b08fff;
+      text-shadow: 0 0 12px #7040ff80;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+      width: 320px;
+      border: 1px solid #333;
+      box-shadow: 0 0 20px #00000060;
+      display: none;
+      flex-direction: column;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      background: #2c2c2c;
+      color: white;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #8b5cff;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #9d72ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a onclick="showLogin()">Giriş Yap</a>
+    <a onclick="showRegister()">Kayıt Ol</a>
+  </header>
+
+  <div class="hero">Titcord'a Hoş Geldiniz</div>
+
+  <div class="card" id="register-card">
+    <h2>Kayıt Ol</h2>
+    <input id="reg-username" placeholder="Kullanıcı Adı" />
+    <input id="reg-password" type="password" placeholder="Şifre" />
+    <button onclick="register()">Kayıt Ol</button>
+  </div>
+
+  <div class="card" id="login-card">
+    <h2>Giriş Yap</h2>
+    <input id="log-username" placeholder="Kullanıcı Adı" />
+    <input id="log-password" type="password" placeholder="Şifre" />
+    <button onclick="login()">Giriş Yap</button>
+  </div>
+
+  <script>
+    function showRegister() {
+      document.getElementById('register-card').style.display = 'flex';
+      document.getElementById('login-card').style.display = 'none';
+    }
+
+    function showLogin() {
+      document.getElementById('register-card').style.display = 'none';
+      document.getElementById('login-card').style.display = 'flex';
+    }
+
+    function register() {
+      const user = document.getElementById('reg-username').value;
+      const pass = document.getElementById('reg-password').value;
+      if(!user || !pass){ alert('Tüm alanları doldurun!'); return; }
+      localStorage.setItem('tit_user', user);
+      localStorage.setItem('tit_pass', pass);
+      alert('Kayıt başarılı! Artık giriş yapabilirsiniz.');
+      showLogin();
+    }
+
+    function login() {
+      const user = document.getElementById('log-username').value;
+      const pass = document.getElementById('log-password').value;
+      const storedUser = localStorage.getItem('tit_user');
+      const storedPass = localStorage.getItem('tit_pass');
+      if(user === storedUser && pass === storedPass){
+        alert('Giriş başarılı! 🎉');
+      } else {
+        alert('Hatalı kullanıcı adı veya şifre.');
+      }
+    }
+  </script>
+</body>
+</html>
