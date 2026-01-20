@@ -1,157 +1,99 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Titcord</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: linear-gradient(180deg, #0f0f0f, #1c1c1c);
-      color: #f1f1f1;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      flex-direction: column;
-    }
-
-    header {
-      width: 100%;
-      display: flex;
-      justify-content: flex-end;
-      padding: 18px 40px;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(6px);
-      position: fixed;
-      top: 0;
-      left: 0;
-      border-bottom: 1px solid #222;
-      z-index: 10;
-    }
-
-    header a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-      font-weight: bold;
-      padding: 10px 16px;
-      border-radius: 8px;
-      background: #2a2a2a;
-      transition: 0.25s;
-      border: 1px solid #444;
-      cursor: pointer;
-    }
-
-    header a:hover {
-      background: #3b3b3b;
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      font-size: 56px;
-      color: #b08fff;
-      text-shadow: 0 0 12px #7040ff80;
-      margin-bottom: 40px;
-    }
-
-    .card {
-      background: #1e1e1e;
-      padding: 30px;
-      border-radius: 12px;
-      width: 320px;
-      border: 1px solid #333;
-      box-shadow: 0 0 20px #00000060;
-      display: none;
-      flex-direction: column;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border-radius: 8px;
-      border: none;
-      background: #2c2c2c;
-      color: white;
-      font-size: 15px;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      border: none;
-      border-radius: 8px;
-      background: #8b5cff;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    button:hover {
-      background: #9d72ff;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrangeCord - Discord Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #000; color: #fff; }
+        .orange-accent { color: #ff8c00; }
+        .bg-orange-accent { background-color: #ff8c00; }
+        .bg-dark-1 { background-color: #0a0a0a; }
+        .bg-dark-2 { background-color: #1a1a1a; }
+        .hidden { display: none; }
+    </style>
 </head>
-<body>
-  <header>
-    <a onclick="showLogin()">Giriş Yap</a>
-    <a onclick="showRegister()">Kayıt Ol</a>
-  </header>
+<body class="h-screen flex items-center justify-center overflow-hidden">
 
-  <div class="hero">Titcord'a Hoş Geldiniz</div>
+    <div id="auth-screen" class="bg-dark-2 p-8 rounded-lg shadow-2xl w-96 border border-orange-900">
+        <h2 id="auth-title" class="text-3xl font-bold mb-6 text-center orange-accent">Giriş Yap</h2>
+        <div class="space-y-4">
+            <input type="text" id="username" placeholder="Kullanıcı Adı" class="w-full p-3 bg-dark-1 border border-orange-800 rounded focus:outline-none focus:border-orange-500">
+            <input type="password" id="password" placeholder="Şifre" class="w-full p-3 bg-dark-1 border border-orange-800 rounded focus:outline-none focus:border-orange-500">
+            <button onclick="login()" class="w-full bg-orange-accent hover:bg-orange-600 text-black font-bold py-3 rounded transition">Devam Et</button>
+            <p class="text-sm text-gray-400 text-center">Hesabın yok mu? <a href="#" class="orange-accent">Kayıt Ol</a></p>
+        </div>
+    </div>
 
-  <div class="card" id="register-card">
-    <h2>Kayıt Ol</h2>
-    <input id="reg-username" placeholder="Kullanıcı Adı" />
-    <input id="reg-password" type="password" placeholder="Şifre" />
-    <button onclick="register()">Kayıt Ol</button>
-  </div>
+    <div id="app-screen" class="hidden h-screen w-full flex">
+        
+        <div class="w-20 bg-black flex flex-col items-center py-4 space-y-4 border-r border-orange-900">
+            <div class="w-12 h-12 bg-orange-accent rounded-3xl flex items-center justify-center cursor-pointer hover:rounded-xl transition-all">DM</div>
+            <hr class="w-8 border-orange-900">
+            <div id="server-list" class="space-y-4">
+                <div title="Sunucu Ekle" onclick="addServer()" class="w-12 h-12 bg-dark-2 border border-dashed border-orange-500 rounded-3xl flex items-center justify-center cursor-pointer hover:bg-orange-accent hover:text-black transition-all">+</div>
+            </div>
+        </div>
 
-  <div class="card" id="login-card">
-    <h2>Giriş Yap</h2>
-    <input id="log-username" placeholder="Kullanıcı Adı" />
-    <input id="log-password" type="password" placeholder="Şifre" />
-    <button onclick="login()">Giriş Yap</button>
-  </div>
+        <div class="w-64 bg-dark-1 flex flex-col border-r border-orange-900">
+            <div class="p-4 shadow-md font-bold border-b border-orange-900 orange-accent">OrangeCord</div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-2">
+                <p class="text-xs font-semibold text-gray-500 uppercase">Direkt Mesajlar</p>
+                <div class="p-2 hover:bg-orange-900 rounded cursor-pointer transition">👤 Ahmet</div>
+                <div class="p-2 hover:bg-orange-900 rounded cursor-pointer transition">👤 Mehmet</div>
+            </div>
+            <div class="p-4 bg-black flex items-center space-x-2 border-t border-orange-900">
+                <div class="w-8 h-8 bg-orange-600 rounded-full"></div>
+                <div class="text-sm font-bold" id="user-display-name">Kullanıcı</div>
+            </div>
+        </div>
 
-  <script>
-    function showRegister() {
-      document.getElementById('register-card').style.display = 'flex';
-      document.getElementById('login-card').style.display = 'none';
-    }
+        <div class="flex-1 bg-dark-2 flex flex-col">
+            <div class="p-4 border-b border-orange-900 font-bold"># genel-sohbet</div>
+            <div id="chat-box" class="flex-1 p-4 overflow-y-auto space-y-4">
+                <div class="flex flex-col">
+                    <span class="orange-accent font-bold text-sm">Sistem</span>
+                    <p class="text-gray-300">Hoş geldin! Burası senin yeni dünyan.</p>
+                </div>
+            </div>
+            <div class="p-4">
+                <input type="text" onkeypress="sendMessage(event)" id="msg-input" placeholder="Mesaj gönder..." class="w-full p-3 bg-dark-1 border border-orange-900 rounded-lg focus:outline-none">
+            </div>
+        </div>
+    </div>
 
-    function showLogin() {
-      document.getElementById('register-card').style.display = 'none';
-      document.getElementById('login-card').style.display = 'flex';
-    }
+    <script>
+        function login() {
+            const user = document.getElementById('username').value;
+            if(user) {
+                document.getElementById('auth-screen').classList.add('hidden');
+                document.getElementById('app-screen').classList.remove('hidden');
+                document.getElementById('user-display-name').innerText = user;
+            }
+        }
 
-    function register() {
-      const user = document.getElementById('reg-username').value;
-      const pass = document.getElementById('reg-password').value;
-      if(!user || !pass){ alert('Tüm alanları doldurun!'); return; }
-      localStorage.setItem('tit_user', user);
-      localStorage.setItem('tit_pass', pass);
-      alert('Kayıt başarılı! Artık giriş yapabilirsiniz.');
-      showLogin();
-    }
+        function sendMessage(e) {
+            if(e.key === 'Enter') {
+                const input = document.getElementById('msg-input');
+                const chat = document.getElementById('chat-box');
+                if(input.value.trim() !== "") {
+                    const msg = `<div class="flex flex-col"><span class="orange-accent font-bold text-sm">Sen</span><p class="text-white">${input.value}</p></div>`;
+                    chat.innerHTML += msg;
+                    input.value = "";
+                    chat.scrollTop = chat.scrollHeight;
+                }
+            }
+        }
 
-    function login() {
-      const user = document.getElementById('log-username').value;
-      const pass = document.getElementById('log-password').value;
-      const storedUser = localStorage.getItem('tit_user');
-      const storedPass = localStorage.getItem('tit_pass');
-      if(user === storedUser && pass === storedPass){
-        alert('Giriş başarılı! 🎉');
-      } else {
-        alert('Hatalı kullanıcı adı veya şifre.');
-      }
-    }
-  </script>
+        function addServer() {
+            const name = prompt("Sunucu Adı:");
+            if(name) {
+                const list = document.getElementById('server-list');
+                const newServer = `<div class="w-12 h-12 bg-dark-2 rounded-3xl flex items-center justify-center cursor-pointer hover:rounded-xl hover:bg-orange-500 transition-all border border-orange-700">${name[0].toUpperCase()}</div>`;
+                list.innerHTML += newServer;
+            }
+        }
+    </script>
 </body>
 </html>
